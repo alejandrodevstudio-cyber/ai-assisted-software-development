@@ -1,0 +1,17 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {filterPrompts,buildPrompt,workflowProgress,renderTemplate,filterWorkflows} from '../demo/engine.mjs';
+const read=p=>JSON.parse(readFileSync(new URL('../'+p,import.meta.url),'utf8'));const prompts=read('prompts/catalog.json'), workflows=read('workflows/catalog.json'), templates=read('templates/catalog.json');
+test('all 60 prompts',()=>assert.equal(filterPrompts(prompts).length,60));
+test('category filter',()=>assert.equal(filterPrompts(prompts,'','security').length,5));
+test('case insensitive search',()=>assert.deepEqual(filterPrompts(prompts,' DEFINE '),filterPrompts(prompts,'define')));
+test('empty search result',()=>assert.deepEqual(filterPrompts(prompts,'zzzzz'),[]));
+test('goal required',()=>assert.throws(()=>buildPrompt(prompts[0],' ')));
+test('goal and context',()=>assert.match(buildPrompt(prompts[0],' demo ','sample'),/GOAL\ndemo\n\nCONTEXT.*\nsample/s));
+test('default constraints',()=>assert.match(buildPrompt(prompts[0],'demo'),/avoid unrelated changes/));
+test('progress deduplicates',()=>assert.equal(workflowProgress(workflows[0],[1,1]).completed,1));
+test('invalid progress index',()=>assert.throws(()=>workflowProgress(workflows[0],[0])));
+test('all steps ready for review',()=>assert.equal(workflowProgress(workflows[0],[1,2,3,4]).ready_for_review,true));
+test('pending order',()=>assert.deepEqual(workflowProgress(workflows[0],[2]).pending,workflows[0].steps.filter((_,i)=>i!==1).map(s=>s.title)));
+test('template placeholder',()=>assert.match(renderTemplate(templates[0],{}),/\[Not provided\]/));
+test('template custom value',()=>assert.match(renderTemplate(templates[0],{[templates[0].sections[0]]:'Example scope'}),/Example scope/));
+test('workflow search',()=>assert.equal(filterWorkflows(workflows,'REFACTORING').length,1));
+test('catalogue counts',()=>{assert.equal(templates.length,15);assert.equal(read('examples/quality_catalogue.json').length,6);assert.equal(read('case-studies/catalogue.json').length,5);});

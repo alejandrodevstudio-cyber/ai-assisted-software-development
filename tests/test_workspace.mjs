@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {progressSummary,tokenizePython} from '../demo/workspace.mjs';
+const w=[{id:'a',steps:[{},{}]},{id:'b',steps:[{}]}],p=[{id:'x'}];
+test('empty progress',()=>assert.deepEqual(progressSummary(w,new Map(),p,new Set()),{total:3,completed:0,ready:0,favorites:0}));
+test('complete workflow',()=>assert.equal(progressSummary(w,new Map([['a',[1,2]]]),p,new Set()).ready,1));
+test('invalid and duplicate steps ignored',()=>assert.equal(progressSummary(w,new Map([['a',[1,1,0,9,'2']]]),p,new Set()).completed,1));
+test('unknown favorites ignored',()=>assert.equal(progressSummary(w,new Map(),p,new Set(['x','y'])).favorites,1));
+test('tokens preserve exact source',()=>{const s='def x():\n  return "<tag>" # comment';assert.equal(tokenizePython(s).map(t=>t.text).join(''),s);});
+test('keyword highlighted',()=>assert.equal(tokenizePython('return')[0].kind,'keyword'));
+test('string highlighted',()=>assert.equal(tokenizePython('"return"')[0].kind,'string'));
+test('comment highlighted',()=>assert.equal(tokenizePython('# return')[0].kind,'comment'));

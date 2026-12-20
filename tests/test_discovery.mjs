@@ -1,0 +1,16 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {presets,searchResources,pageSlice} from '../demo/discovery.mjs';
+const read=p=>JSON.parse(readFileSync(new URL('../'+p,import.meta.url),'utf8'));
+const data={prompts:read('prompts/catalog.json'),workflows:read('workflows/catalog.json'),templates:read('templates/catalog.json'),quality:read('examples/quality_catalogue.json'),cases:read('case-studies/catalogue.json')};
+test('blank search',()=>assert.deepEqual(searchResources(data,'  '),[]));
+test('case insensitive',()=>assert.deepEqual(searchResources(data,'SQL'),searchResources(data,'sql')));
+test('multiword search',()=>assert.ok(searchResources(data,'acceptance criteria').length));
+test('type restriction',()=>assert.ok(searchResources(data,'requirements','prompts').every(x=>x.key==='prompts')));
+test('security destination',()=>assert.ok(searchResources(data,'SQL','quality').some(x=>x.page==='Security')));
+test('no result',()=>assert.deepEqual(searchResources(data,'zzzzzzzzzz'),[]));
+test('presets refer to existing prompts',()=>assert.ok(presets.every(p=>data.prompts.some(x=>x.id===p.id))));
+test('page size',()=>assert.equal(pageSlice(data.prompts).items.length,12));
+test('last page',()=>assert.equal(pageSlice(data.prompts,99).current,5));
+test('empty page',()=>assert.deepEqual(pageSlice([],1),{items:[],current:1,pages:1,total:0}));

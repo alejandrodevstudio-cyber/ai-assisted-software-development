@@ -1,0 +1,52 @@
+[
+  {
+    "id": "requirements-validator",
+    "title": "Product Requirements Validator",
+    "goal": "Check that every requirement has a unique ID, a description and at least one measurable acceptance criterion.",
+    "limitations": "Structural validation cannot establish whether a criterion is actually measurable or useful.",
+    "prompt": "Implement validate_requirements using only the Python standard library. Goal: Check that every requirement has a unique ID, a description and at least one measurable acceptance criterion. Include normal, boundary and invalid-input tests. Explain assumptions and limitations. Do not invent execution results.",
+    "implementation": "src/case_studies.py",
+    "document": "case-studies/requirements-validator.md",
+    "example": "validate_requirements([{\"id\": \"R1\", \"description\": \"Export a report\", \"criteria\": [\"CSV contains a header\"]}])"
+  },
+  {
+    "id": "api-response",
+    "title": "REST API Response Processor",
+    "goal": "Normalize successful JSON responses containing a list of records with integer IDs and nonblank names; reject invalid responses.",
+    "limitations": "Uses local fixtures only; no HTTP calls, retries or authentication.",
+    "prompt": "Implement process_response using only the Python standard library. Goal: Normalize successful JSON responses containing a list of records with integer IDs and nonblank names; reject invalid responses. Include normal, boundary and invalid-input tests. Explain assumptions and limitations. Do not invent execution results.",
+    "implementation": "src/case_studies.py",
+    "document": "case-studies/api-response.md",
+    "example": "process_response(200, {\"items\": [{\"id\": 1, \"name\": \" Demo \"}]})"
+  },
+  {
+    "id": "bug-triage",
+    "title": "Bug Triage Engine",
+    "goal": "Classify reported bugs using severity and reproducibility, then sort by priority while preserving input order for ties.",
+    "limitations": "Rules are illustrative; real incident priority requires human judgment.",
+    "prompt": "Implement triage using only the Python standard library. Goal: Classify reported bugs using severity and reproducibility, then sort by priority while preserving input order for ties. Include normal, boundary and invalid-input tests. Explain assumptions and limitations. Do not invent execution results.",
+    "implementation": "src/case_studies.py",
+    "document": "case-studies/bug-triage.md",
+    "example": "triage([{\"id\": \"B1\", \"severity\": \"low\", \"reproducible\": True}, {\"id\": \"B2\", \"severity\": \"high\", \"reproducible\": False}])"
+  },
+  {
+    "id": "cart-refactoring",
+    "title": "Shopping Cart Refactoring",
+    "goal": "Calculate a shopping cart total with decimal arithmetic and a percentage discount; round once to cents.",
+    "limitations": "Single currency, no tax, shipping, refunds or jurisdiction-specific rounding rules.",
+    "prompt": "Implement cart_total using only the Python standard library. Goal: Calculate a shopping cart total with decimal arithmetic and a percentage discount; round once to cents. Include normal, boundary and invalid-input tests. Explain assumptions and limitations. Do not invent execution results.",
+    "implementation": "src/case_studies.py",
+    "document": "case-studies/cart-refactoring.md",
+    "example": "cart_total([(\"19.99\", 2)], 10)"
+  },
+  {
+    "id": "release-readiness",
+    "title": "Release Readiness Validator",
+    "goal": "Require explicit passing evidence for tests, review and privacy checks, plus human approval.",
+    "limitations": "Evidence is user-supplied; this function cannot independently verify CI or certify security.",
+    "prompt": "Implement release_readiness using only the Python standard library. Goal: Require explicit passing evidence for tests, review and privacy checks, plus human approval. Include normal, boundary and invalid-input tests. Explain assumptions and limitations. Do not invent execution results.",
+    "implementation": "src/case_studies.py",
+    "document": "case-studies/release-readiness.md",
+    "example": "release_readiness({\"tests\": {\"passed\": True, \"evidence\": \"Local fixture\"}})"
+  }
+]

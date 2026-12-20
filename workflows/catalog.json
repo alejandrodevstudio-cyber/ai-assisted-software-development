@@ -1,0 +1,242 @@
+[
+  {
+    "id": "requirements",
+    "title": "Requirements Engineering",
+    "trigger": "An ambiguous product request",
+    "steps": [
+      {
+        "title": "Clarify scope",
+        "instruction": "Record users, goals, exclusions and assumptions."
+      },
+      {
+        "title": "Define acceptance",
+        "instruction": "Write observable success and failure scenarios."
+      },
+      {
+        "title": "Review constraints",
+        "instruction": "Identify privacy, accessibility and performance requirements."
+      },
+      {
+        "title": "Approve baseline",
+        "instruction": "Obtain human agreement before implementation."
+      }
+    ],
+    "evidence": "Approved requirements and acceptance criteria"
+  },
+  {
+    "id": "new-application",
+    "title": "New Application Development",
+    "trigger": "Approved product requirements",
+    "steps": [
+      {
+        "title": "Design boundaries",
+        "instruction": "Choose interfaces, data model and dependencies."
+      },
+      {
+        "title": "Plan increments",
+        "instruction": "Split work into independently testable slices."
+      },
+      {
+        "title": "Implement slice",
+        "instruction": "Provide relevant files and request minimal changes."
+      },
+      {
+        "title": "Validate and release",
+        "instruction": "Run tests and inspect the actual application."
+      }
+    ],
+    "evidence": "Architecture decision and working release"
+  },
+  {
+    "id": "feature",
+    "title": "Feature Development",
+    "trigger": "A feature request in an existing codebase",
+    "steps": [
+      {
+        "title": "Inspect current behavior",
+        "instruction": "Locate entry points, existing tests and conventions."
+      },
+      {
+        "title": "Plan compatibility",
+        "instruction": "Identify affected contracts and migration needs."
+      },
+      {
+        "title": "Implement minimal patch",
+        "instruction": "Keep unrelated code unchanged."
+      },
+      {
+        "title": "Verify regression",
+        "instruction": "Run new acceptance tests and existing suites."
+      }
+    ],
+    "evidence": "Reviewed diff and test results"
+  },
+  {
+    "id": "context",
+    "title": "Context Engineering",
+    "trigger": "An agent task with incomplete context",
+    "steps": [
+      {
+        "title": "Select evidence",
+        "instruction": "Identify relevant files, versions and error logs."
+      },
+      {
+        "title": "Redact sensitive data",
+        "instruction": "Remove credentials and personal information."
+      },
+      {
+        "title": "State boundaries",
+        "instruction": "Specify allowed edits, commands and non-goals."
+      },
+      {
+        "title": "Check assumptions",
+        "instruction": "Ask the agent to identify missing facts before editing."
+      }
+    ],
+    "evidence": "Redacted context packet and explicit constraints"
+  },
+  {
+    "id": "debugging",
+    "title": "AI-Assisted Debugging",
+    "trigger": "A reproducible failure",
+    "steps": [
+      {
+        "title": "Reproduce",
+        "instruction": "Capture exact command, input and observed output."
+      },
+      {
+        "title": "Isolate",
+        "instruction": "Reduce the failure and propose falsifiable hypotheses."
+      },
+      {
+        "title": "Fix root cause",
+        "instruction": "Make the smallest justified patch."
+      },
+      {
+        "title": "Verify",
+        "instruction": "Run a regression test that fails before and passes after."
+      }
+    ],
+    "evidence": "Reproduction, patch and regression evidence"
+  },
+  {
+    "id": "review",
+    "title": "Code Review",
+    "trigger": "A proposed code change",
+    "steps": [
+      {
+        "title": "Read diff",
+        "instruction": "Inspect changes against requirements."
+      },
+      {
+        "title": "Inspect risks",
+        "instruction": "Check edge cases, authorization and data handling."
+      },
+      {
+        "title": "Prioritize findings",
+        "instruction": "Record severity, location, impact and reproduction."
+      },
+      {
+        "title": "Resolve and verify",
+        "instruction": "Confirm fixes or document accepted risks."
+      }
+    ],
+    "evidence": "Reviewed findings and disposition"
+  },
+  {
+    "id": "refactoring",
+    "title": "Refactoring",
+    "trigger": "Working code with maintainability issues",
+    "steps": [
+      {
+        "title": "Baseline behavior",
+        "instruction": "Run existing tests and record contracts."
+      },
+      {
+        "title": "Identify smell",
+        "instruction": "Explain duplication, coupling or complexity."
+      },
+      {
+        "title": "Refactor incrementally",
+        "instruction": "Preserve external behavior and interfaces."
+      },
+      {
+        "title": "Compare results",
+        "instruction": "Run regression tests and inspect changes."
+      }
+    ],
+    "evidence": "Behavior-preserving diff and test results"
+  },
+  {
+    "id": "tdd",
+    "title": "Test-Driven Development",
+    "trigger": "A defined behavior not yet implemented",
+    "steps": [
+      {
+        "title": "Red",
+        "instruction": "Write a focused test and confirm expected failure."
+      },
+      {
+        "title": "Green",
+        "instruction": "Implement the smallest change that passes."
+      },
+      {
+        "title": "Refactor",
+        "instruction": "Improve structure without changing behavior."
+      },
+      {
+        "title": "Repeat",
+        "instruction": "Add boundary cases and run the entire suite."
+      }
+    ],
+    "evidence": "Recorded red-green-refactor evidence"
+  },
+  {
+    "id": "security",
+    "title": "Security Review",
+    "trigger": "A change affecting data or trust boundaries",
+    "steps": [
+      {
+        "title": "Map assets",
+        "instruction": "Identify sensitive data and entry points."
+      },
+      {
+        "title": "Model threats",
+        "instruction": "Examine validation, permissions and dependencies."
+      },
+      {
+        "title": "Test mitigations",
+        "instruction": "Use safe local fixtures and negative tests."
+      },
+      {
+        "title": "Record residual risk",
+        "instruction": "Do not claim security from passing tests alone."
+      }
+    ],
+    "evidence": "Threat notes and mitigation evidence"
+  },
+  {
+    "id": "release",
+    "title": "Release & Deployment",
+    "trigger": "A tested release candidate",
+    "steps": [
+      {
+        "title": "Review staged files",
+        "instruction": "Check secrets, unwanted artifacts and documentation."
+      },
+      {
+        "title": "Verify build",
+        "instruction": "Run tests and reproduce the build from clean inputs."
+      },
+      {
+        "title": "Publish approved release",
+        "instruction": "Confirm target and obtain approval before push."
+      },
+      {
+        "title": "Smoke test",
+        "instruction": "Check deployed behavior and record rollback steps."
+      }
+    ],
+    "evidence": "Release checklist and deployment evidence"
+  }
+]

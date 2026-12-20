@@ -1,0 +1,4 @@
+export const STORAGE_KEY='aledev-studio-v1';
+export function readState(storage){try{const x=JSON.parse(storage.getItem(STORAGE_KEY)||'{}');return {favorites:Array.isArray(x?.favorites)?[...new Set(x.favorites.filter(v=>typeof v==='string'))]:[],progress:Object.fromEntries(Object.entries(x?.progress||{}).filter(([k,v])=>Array.isArray(v)).map(([k,v])=>[k,[...new Set(v.filter(n=>Number.isInteger(n)&&n>0))]]))};}catch{return {favorites:[],progress:{}};}}
+export function saveState(storage,favorites,progress){try{storage.setItem(STORAGE_KEY,JSON.stringify({favorites:[...favorites],progress:Object.fromEntries([...progress].map(([k,v])=>[k,[...v]]))}));return true;}catch{return false;}}
+export function downloadText(text,name){const url=URL.createObjectURL(new Blob([text],{type:'text/markdown;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}

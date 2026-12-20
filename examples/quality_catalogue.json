@@ -1,0 +1,56 @@
+[
+  {
+    "id": "empty-average",
+    "category": "Debugging",
+    "title": "Empty sequence handling",
+    "before": "def average(values):\n    return sum(values) / len(values)",
+    "after": "def average(values):\n    \"\"\"Return None for an empty sequence rather than divide by zero.\"\"\"\n    return sum(values) / len(values) if values else None",
+    "explanation": "An empty collection causes division by zero. Return None to represent no observation.",
+    "verification": "None for empty input; arithmetic mean otherwise."
+  },
+  {
+    "id": "mutable-default",
+    "category": "Debugging",
+    "title": "Shared mutable defaults",
+    "before": "def append_item(item, items=[]):\n    items.append(item)\n    return items",
+    "after": "def append_item(item, items=None):\n    \"\"\"Return a new list; do not mutate a caller's collection.\"\"\"\n    return [*(items if items is not None else []), item]",
+    "explanation": "The default list is shared across calls. Create a fresh list and avoid mutating caller data.",
+    "verification": "Independent calls and unchanged caller list."
+  },
+  {
+    "id": "decimal-total",
+    "category": "Debugging",
+    "title": "Decimal precision",
+    "before": "def total_price(amounts):\n    return sum(float(a) for a in amounts)",
+    "after": "def total_price(amounts):\n    \"\"\"Sum finite decimal amounts supplied as strings or Decimal values.\"\"\"\n    total = Decimal('0')\n    for amount in amounts:\n        value = Decimal(str(amount))\n        if not value.is_finite():\n            raise ValueError('Amount must be finite')\n        total += value\n    return total",
+    "explanation": "Binary floating point can introduce rounding artifacts. Use Decimal from text and reject non-finite amounts.",
+    "verification": "Exact decimal sum for ordinary decimal inputs; reject NaN and infinity."
+  },
+  {
+    "id": "active-records",
+    "category": "Refactoring",
+    "title": "Explicit filtering without mutation",
+    "before": "def active_names(records):\n    names = []\n    for record in records:\n        if record.get(\"active\") is True:\n            names.append(record[\"name\"])\n    return names",
+    "after": "def active_names(records):\n    \"\"\"Return names of explicitly active records without modifying input.\"\"\"\n    return [record['name'] for record in records if record.get('active') is True]",
+    "explanation": "The loop is correct but can be expressed more directly. Preserve the explicit Boolean contract.",
+    "verification": "Equivalent output, original collection unchanged."
+  },
+  {
+    "id": "parameter-binding",
+    "category": "Security",
+    "title": "Bound SQL parameters",
+    "before": "# Avoid constructing SQL by concatenating user input.\n# Use a bound parameter instead.",
+    "after": "def find_customer(connection, name):\n    \"\"\"Look up a customer using a bound SQL parameter.\"\"\"\n    return connection.execute('SELECT name FROM customers WHERE name = ?', (name,)).fetchall()",
+    "explanation": "User-controlled values must remain separate from SQL syntax. Bind the name using a placeholder.",
+    "verification": "Names containing quotes are handled as literal values."
+  },
+  {
+    "id": "redaction",
+    "category": "Security",
+    "title": "Redact simple assignments before sharing",
+    "before": "# Before: sharing raw configuration text.\n# Never paste actual credentials into an AI tool.",
+    "after": "def redact_assignments(text):\n    \"\"\"Mask values on simple credential-like assignment lines only.\n\n    This is not a comprehensive secret scanner.\n    \"\"\"\n    pattern = r'(?im)^(\\s*(?:api[_-]?key|password|token|secret)\\s*[:=]\\s*).+$'\n    return re.sub(pattern, lambda match: match.group(1) + '[REDACTED]', text)",
+    "explanation": "Mask simple credential assignments before sharing synthetic context. Review output manually because this pattern is incomplete.",
+    "verification": "Recognised assignment values masked; unrelated lines preserved."
+  }
+]

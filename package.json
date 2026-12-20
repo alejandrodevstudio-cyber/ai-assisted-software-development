@@ -1,0 +1,35 @@
+{
+  "name": "ai-assisted-software-development",
+  "version": "1.0.0",
+  "description": "AI-assisted software engineering, prompt engineering, development workflows, code review, automated testing and practical case studies.",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs",
+    "example": "examples",
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "node --test tests/*.mjs",
+    "test:e2e": "playwright test tests/e2e/studio.spec.mjs",
+    "test:e2e:report": "playwright show-report",
+    "audit:a11y": "playwright test tests/e2e/accessibility.spec.mjs",
+    "audit:performance": "node scripts/audit-performance.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alejandrodevstudio-cyber/ai-assisted-software-development.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/alejandrodevstudio-cyber/ai-assisted-software-development/issues"
+  },
+  "homepage": "https://github.com/alejandrodevstudio-cyber/ai-assisted-software-development#readme",
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "lighthouse": "^13.9.1"
+  }
+}

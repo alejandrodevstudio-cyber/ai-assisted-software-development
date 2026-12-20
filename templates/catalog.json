@@ -1,0 +1,196 @@
+[
+  {
+    "id": "product-requirements",
+    "title": "Product Requirements Document",
+    "path": "templates/product-requirements.md",
+    "sections": [
+      "Problem and target users",
+      "Goals and non-goals",
+      "Functional requirements",
+      "Non-functional requirements",
+      "Acceptance criteria",
+      "Open questions"
+    ]
+  },
+  {
+    "id": "technical-specification",
+    "title": "Technical Specification",
+    "path": "templates/technical-specification.md",
+    "sections": [
+      "Scope",
+      "Interfaces and contracts",
+      "Data model",
+      "Error handling",
+      "Compatibility",
+      "Verification plan"
+    ]
+  },
+  {
+    "id": "architecture-decision",
+    "title": "Architecture Decision Record",
+    "path": "templates/architecture-decision.md",
+    "sections": [
+      "Status and date",
+      "Context",
+      "Options considered",
+      "Decision and rationale",
+      "Trade-offs",
+      "Review trigger"
+    ]
+  },
+  {
+    "id": "implementation-plan",
+    "title": "Implementation Plan",
+    "path": "templates/implementation-plan.md",
+    "sections": [
+      "Baseline",
+      "Affected files",
+      "Ordered tasks",
+      "Dependencies",
+      "Validation commands",
+      "Rollback"
+    ]
+  },
+  {
+    "id": "user-story",
+    "title": "User Story & Acceptance Criteria",
+    "path": "templates/user-story.md",
+    "sections": [
+      "As a / I want / So that",
+      "Given / When / Then",
+      "Boundary cases",
+      "Non-goals"
+    ]
+  },
+  {
+    "id": "agent-context",
+    "title": "Agent Context Document",
+    "path": "templates/agent-context.md",
+    "sections": [
+      "Goal",
+      "Relevant files and versions",
+      "Observed behavior",
+      "Allowed changes",
+      "Sensitive data exclusions",
+      "Verification requirements"
+    ]
+  },
+  {
+    "id": "code-review",
+    "title": "Code Review Report",
+    "path": "templates/code-review.md",
+    "sections": [
+      "Scope and commit",
+      "Findings: severity and location",
+      "Impact and reproduction",
+      "Suggested fix",
+      "Test evidence",
+      "Disposition"
+    ]
+  },
+  {
+    "id": "bug-report",
+    "title": "Bug Report",
+    "path": "templates/bug-report.md",
+    "sections": [
+      "Environment",
+      "Reproduction steps",
+      "Expected behavior",
+      "Actual behavior",
+      "Minimal fixture",
+      "Regression criteria"
+    ]
+  },
+  {
+    "id": "refactoring-plan",
+    "title": "Refactoring Plan",
+    "path": "templates/refactoring-plan.md",
+    "sections": [
+      "Current behavior",
+      "Code smell",
+      "Proposed change",
+      "Preserved contracts",
+      "Baseline tests",
+      "Regression checks"
+    ]
+  },
+  {
+    "id": "test-plan",
+    "title": "Test Plan",
+    "path": "templates/test-plan.md",
+    "sections": [
+      "Requirements under test",
+      "Fixtures",
+      "Normal cases",
+      "Boundary and invalid cases",
+      "Commands and expected results",
+      "Actual results and gaps"
+    ]
+  },
+  {
+    "id": "security-checklist",
+    "title": "Security Checklist",
+    "path": "templates/security-checklist.md",
+    "sections": [
+      "Trust boundaries",
+      "Input validation",
+      "Authorization",
+      "Secret handling",
+      "Dependency review",
+      "Residual risk"
+    ]
+  },
+  {
+    "id": "risk-assessment",
+    "title": "Risk Assessment",
+    "path": "templates/risk-assessment.md",
+    "sections": [
+      "Asset and threat",
+      "Likelihood and impact",
+      "Mitigation",
+      "Owner",
+      "Residual risk",
+      "Review date"
+    ]
+  },
+  {
+    "id": "release-checklist",
+    "title": "Release Checklist",
+    "path": "templates/release-checklist.md",
+    "sections": [
+      "Version and scope",
+      "Staged file review",
+      "Test evidence",
+      "Build and deployment",
+      "Smoke tests",
+      "Rollback and approval"
+    ]
+  },
+  {
+    "id": "project-handover",
+    "title": "Project Handover",
+    "path": "templates/project-handover.md",
+    "sections": [
+      "Purpose",
+      "Setup commands",
+      "Architecture",
+      "Known limitations",
+      "Operational notes",
+      "Next steps"
+    ]
+  },
+  {
+    "id": "ai-development-log",
+    "title": "AI-Assisted Development Log",
+    "path": "templates/ai-development-log.md",
+    "sections": [
+      "Date and task",
+      "Tool and model if known",
+      "Prompt or redacted summary",
+      "Suggested changes",
+      "Human review and decisions",
+      "Executed verification",
+      "Remaining uncertainty"
+    ]
+  }
+]
